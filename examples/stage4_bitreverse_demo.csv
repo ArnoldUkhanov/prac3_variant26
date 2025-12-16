@@ -1,0 +1,17 @@
+# Stage 4: Demonstrate bitreverse() and store result to memory
+# We'll put value 0b00000000000000000000000000001101 (13) into mem[200]
+# bitreverse32(13) = 0b10110000000000000000000000000000 = 2952790016
+
+LOAD, 0, 13
+LOAD, 1, 200
+WRITE, 0, 1
+
+# base register R3 holds 200
+LOAD, 3, 200
+
+# BITREV reads mem[base + D] -> R4, with D=0
+BITREV, 3, 4, 0
+
+# store R4 to mem[201] so we can see it in dump
+LOAD, 5, 201
+WRITE, 4, 5

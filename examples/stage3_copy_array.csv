@@ -1,0 +1,52 @@
+# Stage 3: Copy array from SRC_BASE=100 to DST_BASE=120 (length 4)
+# Registers:
+#  R0 - temp/value
+#  R1 - addr (used as pointer for READ/WRITE)
+#  R2 - addr2 (destination address)
+# Initialize source array values: [11, 22, 33, 44]
+
+# write 11 to mem[100]
+LOAD, 0, 11
+LOAD, 1, 100
+WRITE, 0, 1
+
+# write 22 to mem[101]
+LOAD, 0, 22
+LOAD, 1, 101
+WRITE, 0, 1
+
+# write 33 to mem[102]
+LOAD, 0, 33
+LOAD, 1, 102
+WRITE, 0, 1
+
+# write 44 to mem[103]
+LOAD, 0, 44
+LOAD, 1, 103
+WRITE, 0, 1
+
+# copy each cell to DST_BASE (120..123)
+
+# mem[120] = mem[100]
+LOAD, 1, 100
+READ, 1, 0
+LOAD, 2, 120
+WRITE, 0, 2
+
+# mem[121] = mem[101]
+LOAD, 1, 101
+READ, 1, 0
+LOAD, 2, 121
+WRITE, 0, 2
+
+# mem[122] = mem[102]
+LOAD, 1, 102
+READ, 1, 0
+LOAD, 2, 122
+WRITE, 0, 2
+
+# mem[123] = mem[103]
+LOAD, 1, 103
+READ, 1, 0
+LOAD, 2, 123
+WRITE, 0, 2

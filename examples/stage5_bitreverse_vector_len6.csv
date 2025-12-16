@@ -1,0 +1,56 @@
+# Stage 5: bitreverse() over a vector of length 6 in-place
+# Vector base = 300, values: [1,2,3,4,5,6]
+# After program, mem[300..305] contain bitreverse32 of each element.
+
+# init vector
+LOAD,0,1
+LOAD,1,300
+WRITE,0,1
+LOAD,0,2
+LOAD,1,301
+WRITE,0,1
+LOAD,0,3
+LOAD,1,302
+WRITE,0,1
+LOAD,0,4
+LOAD,1,303
+WRITE,0,1
+LOAD,0,5
+LOAD,1,304
+WRITE,0,1
+LOAD,0,6
+LOAD,1,305
+WRITE,0,1
+
+# base reg
+LOAD,3,300
+
+# element 0
+BITREV,3,4,0
+LOAD,1,300
+WRITE,4,1
+
+# element 1
+BITREV,3,4,1
+LOAD,1,301
+WRITE,4,1
+
+# element 2
+BITREV,3,4,2
+LOAD,1,302
+WRITE,4,1
+
+# element 3
+BITREV,3,4,3
+LOAD,1,303
+WRITE,4,1
+
+# element 4
+BITREV,3,4,4
+LOAD,1,304
+WRITE,4,1
+
+# element 5
+BITREV,3,4,5
+LOAD,1,305
+WRITE,4,1
